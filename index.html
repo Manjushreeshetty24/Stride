@@ -2015,7 +2015,7 @@ async function refreshRaces() {
   var icon = document.getElementById('refresh-icon');
   icon.textContent = '⏳';
   try {
-    var res = await fetch('/.netlify/functions/claude', {
+    var res = await fetch('/api/claude', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -3196,7 +3196,7 @@ async function submitFallbackForm() {
 // SECURE API PROXY — calls Netlify function, no key in browser
 // ─────────────────────────────────────────────────────────────────
 async function strideAPICall(systemPrompt, messages, maxTokens = 800) {
-  const res = await fetch('/.netlify/functions/claude', {
+  const res = await fetch('/api/claude', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
